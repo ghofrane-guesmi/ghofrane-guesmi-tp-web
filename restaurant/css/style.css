@@ -1,0 +1,519 @@
+:root {
+    --blue-deep: #0b192c;     /* Bleu nuit profond */
+    --blue-dark: #10375c;     /* Bleu marine */
+    --blue-primary: #0077b6;  /* Bleu océan */
+    --blue-azure: #00b4d8;    /* Bleu azur vif */
+    --blue-sky: #90e0ef;      /* Bleu ciel */
+    --blue-ice: #f0f9ff;      /* Bleu glace (fond) */
+    --white: #ffffff;
+    --text-dark: #0f2537;
+    --text-muted: #4a6578;
+    --border: #d0e7f5;
+    --shadow: 0 12px 28px rgba(11, 25, 44, 0.1);
+    --radius: 16px;
+}
+
+/* =========================================
+   Réinitialisation & Base
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--blue-ice);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.container {
+    width: 90%;
+    max-width: 1140px;
+    margin: 0 auto;
+}
+
+.section {
+    padding: 4.5rem 0;
+}
+
+.section-title {
+    font-size: 2.1rem;
+    text-align: center;
+    color: var(--blue-deep);
+    margin-bottom: 0.6rem;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 70px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--blue-primary), var(--blue-azure));
+    margin: 0.5rem auto 0;
+    border-radius: 999px;
+}
+
+.align-left {
+    text-align: left;
+}
+
+.align-left::after {
+    margin: 0.5rem 0 0;
+}
+
+.section-desc {
+    text-align: center;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto 2.5rem;
+}
+
+/* =========================================
+   Barre de navigation & Menu Hamburger
+   ========================================= */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: rgba(11, 25, 44, 0.96);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.nav-container {
+    width: 90%;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 1rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.55rem;
+    font-weight: 800;
+    text-decoration: none;
+    color: var(--white);
+    letter-spacing: 0.5px;
+}
+
+.logo span {
+    color: var(--blue-azure);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 1.8rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--blue-ice);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: var(--blue-sky);
+}
+
+.nav-cta {
+    background: linear-gradient(135deg, var(--blue-primary), var(--blue-azure));
+    color: var(--white);
+    padding: 0.55rem 1.25rem;
+    border-radius: 999px;
+}
+
+.nav-cta:hover {
+    opacity: 0.9;
+}
+
+/* Bouton Hamburger (caché sur grand écran) */
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.hamburger .bar {
+    width: 26px;
+    height: 3px;
+    background-color: var(--white);
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* =========================================
+   Hero / Accueil
+   ========================================= */
+.hero {
+    min-height: 82vh;
+    background:
+        linear-gradient(135deg, rgba(11, 25, 44, 0.85) 0%, rgba(0, 119, 182, 0.72) 100%),
+        url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1400&q=80") center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 5%;
+    color: var(--white);
+}
+
+.hero-content {
+    max-width: 760px;
+}
+
+.hero-tag {
+    display: inline-block;
+    background-color: rgba(144, 224, 239, 0.2);
+    border: 1px solid rgba(144, 224, 239, 0.5);
+    padding: 0.4rem 1.1rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    line-height: 1.15;
+    margin-bottom: 1.1rem;
+}
+
+.hero-subtitle {
+    font-size: 1.15rem;
+    opacity: 0.92;
+    margin-bottom: 2rem;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.85rem 1.8rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--blue-primary), var(--blue-azure));
+    color: var(--white);
+    box-shadow: 0 8px 20px rgba(0, 119, 182, 0.35);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--white);
+    border: 2px solid var(--blue-sky);
+}
+
+.btn-full {
+    width: 100%;
+    margin-top: 0.5rem;
+}
+
+/* =========================================
+   Carte des plats (CSS Grid + Hover)
+   ========================================= */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1.8rem;
+}
+
+.dish-card {
+    background-color: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dish-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 35px rgba(0, 119, 182, 0.18);
+}
+
+.dish-img-wrapper {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+}
+
+.dish-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.dish-card:hover .dish-img-wrapper img {
+    transform: scale(1.08);
+}
+
+.dish-price {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    background: linear-gradient(135deg, var(--blue-deep), var(--blue-primary));
+    color: var(--white);
+    font-weight: 800;
+    font-size: 0.95rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+.dish-info {
+    padding: 1.4rem;
+}
+
+.dish-info h3 {
+    color: var(--blue-dark);
+    font-size: 1.2rem;
+    margin-bottom: 0.45rem;
+}
+
+.dish-info p {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+}
+
+/* =========================================
+   Section À propos
+   ========================================= */
+.about-section {
+    background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue-dark) 100%);
+    color: var(--white);
+    padding: 4.5rem 0;
+}
+
+.about-section .section-title {
+    color: var(--white);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2.5rem;
+    align-items: center;
+}
+
+.about-text p {
+    margin: 1rem 0;
+    color: #dbeafe;
+}
+
+.about-stats {
+    display: flex;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+    margin-top: 1.8rem;
+}
+
+.stat-box {
+    background-color: rgba(144, 224, 239, 0.12);
+    border: 1px solid rgba(144, 224, 239, 0.3);
+    border-radius: 12px;
+    padding: 0.9rem 1.2rem;
+    min-width: 120px;
+}
+
+.stat-num {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--blue-sky);
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: #e0f2fe;
+}
+
+.about-image img {
+    border-radius: var(--radius);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    border: 4px solid rgba(144, 224, 239, 0.4);
+}
+
+/* =========================================
+   Formulaire de réservation
+   ========================================= */
+.reservation-form {
+    max-width: 720px;
+    margin: 0 auto;
+    background-color: var(--white);
+    padding: 2.2rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border-top: 5px solid var(--blue-primary);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.2rem;
+}
+
+.form-group {
+    margin-bottom: 1.1rem;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    color: var(--blue-dark);
+    margin-bottom: 0.4rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    background-color: var(--blue-ice);
+    color: var(--text-dark);
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--blue-primary);
+}
+
+.error-msg {
+    display: block;
+    color: #c1121f;
+    font-size: 0.82rem;
+    margin-top: 0.3rem;
+    min-height: 1rem;
+}
+
+.success-msg {
+    color: var(--blue-primary);
+    font-weight: 700;
+    text-align: center;
+    margin-top: 1rem;
+}
+
+/* =========================================
+   Pied de page
+   ========================================= */
+.footer {
+    background-color: var(--blue-deep);
+    color: #cbd5e1;
+    padding-top: 3.5rem;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    padding-bottom: 2.5rem;
+}
+
+.footer-logo {
+    font-size: 1.5rem;
+    color: var(--white);
+    margin-bottom: 0.6rem;
+}
+
+.footer-logo span {
+    color: var(--blue-azure);
+}
+
+.footer h4 {
+    color: var(--blue-sky);
+    margin-bottom: 0.8rem;
+}
+
+.footer ul {
+    list-style: none;
+}
+
+.footer li {
+    margin-bottom: 0.45rem;
+    font-size: 0.92rem;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    padding: 1.2rem;
+    font-size: 0.85rem;
+}
+
+/* =========================================
+   Responsive Mobile (Menu Hamburger)
+   ========================================= */
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--blue-deep);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.35s ease;
+    }
+
+    .nav-menu.active {
+        max-height: 300px;
+        border-top: 1px solid rgba(144, 224, 239, 0.2);
+    }
+
+    .nav-links {
+        flex-direction: column;
+        padding: 1.5rem 0;
+        gap: 1.2rem;
+    }
+
+    .hero h1 {
+        font-size: 2.1rem;
+    }
+
+    .reservation-form {
+        padding: 1.5rem;
+    }
+}

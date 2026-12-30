@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pierre-Feuille-Ciseaux | Duel contre l'IA</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <main class="game-wrapper">
+        <section class="game-card" aria-labelledby="game-title">
+            <header class="game-header">
+                <h1 id="game-title">Pierre • Feuille • Ciseaux</h1>
+                <p>Le premier à <strong>5 points</strong> remporte la partie !</p>
+            </header>
+
+            <div class="scoreboard" aria-live="polite">
+                <div class="score-box player-box">
+                    <span class="score-label">Vous</span>
+                    <span id="player-score" class="score-value">0</span>
+                </div>
+                <div class="vs-badge">VS</div>
+                <div class="score-box cpu-box">
+                    <span class="score-label">Ordinateur</span>
+                    <span id="cpu-score" class="score-value">0</span>
+                </div>
+            </div>
+
+            <div id="result-banner" class="result-banner" aria-live="polite">
+                Choisissez votre coup pour commencer !
+            </div>
+
+            <div class="choices" role="group" aria-label="Choisir pierre, feuille ou ciseaux">
+                <button type="button" class="choice-btn" data-choice="pierre">
+                    <span class="emoji">✊</span>
+                    <span>Pierre</span>
+                </button>
+                <button type="button" class="choice-btn" data-choice="feuille">
+                    <span class="emoji">✋</span>
+                    <span>Feuille</span>
+                </button>
+                <button type="button" class="choice-btn" data-choice="ciseaux">
+                    <span class="emoji">✌️</span>
+                    <span>Ciseaux</span>
+                </button>
+            </div>
+
+            <div class="game-actions">
+                <button type="button" id="reset-btn" class="reset-btn">Rejouer / Réinitialiser</button>
+            </div>
+
+            <section class="history-section" aria-labelledby="history-title">
+                <h2 id="history-title">Historique des manches</h2>
+                <ul id="history-list" class="history-list"></ul>
+            </section>
+        </section>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

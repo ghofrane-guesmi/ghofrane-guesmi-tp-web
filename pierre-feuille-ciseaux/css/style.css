@@ -1,0 +1,210 @@
+/* =========================================
+   Palette : Dark Gaming, Néon Corail & Cyan
+   ========================================= */
+:root {
+    --bg-dark: #0f172a;
+    --surface: #1e293b;
+    --coral: #fb7185;
+    --cyan: #22d3ee;
+    --amber: #fbbf24;
+    --green: #34d399;
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --radius: 18px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: radial-gradient(circle at top, #1e1b4b 0%, var(--bg-dark) 65%);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+.game-wrapper {
+    width: 100%;
+    max-width: 620px;
+}
+
+.game-card {
+    background-color: var(--surface);
+    border-radius: var(--radius);
+    padding: 2.2rem;
+    border: 1px solid var(--border);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
+    text-align: center;
+}
+
+.game-header h1 {
+    font-size: 2rem;
+    background: linear-gradient(90deg, var(--coral), var(--amber), var(--cyan));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 0.4rem;
+}
+
+.game-header p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 1.8rem;
+}
+
+.scoreboard {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.2rem;
+    margin-bottom: 1.6rem;
+}
+
+.score-box {
+    flex: 1;
+    background-color: var(--bg-dark);
+    padding: 1rem;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+}
+
+.player-box { border-color: var(--cyan); }
+.cpu-box { border-color: var(--coral); }
+
+.score-label {
+    display: block;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+}
+
+.score-value {
+    display: block;
+    font-size: 2.4rem;
+    font-weight: 800;
+}
+
+.vs-badge {
+    font-weight: 900;
+    color: var(--amber);
+    font-size: 1.2rem;
+}
+
+.result-banner {
+    background-color: var(--bg-dark);
+    border-radius: 12px;
+    padding: 1rem;
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 1.6rem;
+    border: 1px solid var(--border);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.result-banner.win { border-color: var(--green); color: var(--green); }
+.result-banner.lose { border-color: var(--coral); color: var(--coral); }
+.result-banner.draw { border-color: var(--amber); color: var(--amber); }
+
+.choices {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.6rem;
+}
+
+.choice-btn {
+    background-color: var(--bg-dark);
+    color: var(--text);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 1.2rem 0.6rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.choice-btn .emoji {
+    font-size: 2.4rem;
+}
+
+.choice-btn:hover:not(:disabled) {
+    transform: translateY(-6px) scale(1.03);
+    border-color: var(--cyan);
+    box-shadow: 0 10px 25px rgba(34, 211, 238, 0.25);
+}
+
+.choice-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.reset-btn {
+    background: linear-gradient(135deg, var(--coral), #e11d48);
+    color: #ffffff;
+    border: none;
+    padding: 0.8rem 1.8rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.reset-btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.92;
+}
+
+.history-section {
+    margin-top: 2rem;
+    text-align: left;
+    border-top: 1px solid var(--border);
+    padding-top: 1.2rem;
+}
+
+.history-section h2 {
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin-bottom: 0.8rem;
+}
+
+.history-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    max-height: 150px;
+    overflow-y: auto;
+    font-size: 0.9rem;
+}
+
+.history-list li {
+    background-color: var(--bg-dark);
+    padding: 0.55rem 0.85rem;
+    border-radius: 8px;
+    color: #e2e8f0;
+}
+
+@media (max-width: 480px) {
+    .game-card {
+        padding: 1.4rem;
+    }
+
+    .choices {
+        grid-template-columns: 1fr;
+    }
+}

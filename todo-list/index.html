@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List | Organisation Quotidienne</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <main class="app-wrapper">
+        <section class="todo-card" aria-labelledby="app-title">
+            <header class="app-header">
+                <h1 id="app-title">Ma To-Do List</h1>
+                <p>Organisez vos journées avec calme et efficacité</p>
+            </header>
+
+            <form id="todo-form" class="todo-form" novalidate>
+                <label for="todo-input" class="sr-only">Nouvelle tâche</label>
+                <input type="text" id="todo-input" placeholder="Ex : Réviser le cours de HTML5..." autocomplete="off">
+                <button type="submit" class="btn-add">Ajouter</button>
+            </form>
+            <p id="todo-error" class="error-msg" role="alert"></p>
+
+            <div class="toolbar">
+                <p id="tasks-counter" class="counter">0 tâche restante</p>
+                <div class="filters" role="group" aria-label="Filtrer les tâches">
+                    <button type="button" class="filter-btn active" data-filter="all">Toutes</button>
+                    <button type="button" class="filter-btn" data-filter="active">Actives</button>
+                    <button type="button" class="filter-btn" data-filter="completed">Terminées</button>
+                </div>
+            </div>
+
+            <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+
+            <footer class="app-footer">
+                <button type="button" id="clear-completed" class="btn-clear">Effacer les terminées</button>
+            </footer>
+        </section>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

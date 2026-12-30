@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bleu Azur | Restaurant Méditerranéen &amp; Fruits de Mer</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Barre de navigation responsive -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#accueil" class="logo">Bleu <span>Azur</span></a>
+
+            <button type="button" id="hamburger-btn" class="hamburger" aria-label="Ouvrir le menu" aria-expanded="false">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+
+            <nav id="nav-menu" class="nav-menu" aria-label="Navigation principale">
+                <ul class="nav-links">
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#carte">La Carte</a></li>
+                    <li><a href="#a-propos">À propos</a></li>
+                    <li><a href="#reservation" class="nav-cta">Réserver</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Section Accueil (Hero) -->
+    <section id="accueil" class="hero">
+        <div class="hero-content">
+            <p class="hero-tag">🌊 Saveurs de la Méditerranée • Bizerte</p>
+            <h1>L'élégance de la mer dans votre assiette</h1>
+            <p class="hero-subtitle">
+                Découvrez une cuisine fraîche, généreuse et raffinée à base de poissons grillés,
+                fruits de mer du jour et produits locaux.
+            </p>
+            <div class="hero-actions">
+                <a href="#carte" class="btn btn-primary">Découvrir la carte</a>
+                <a href="#reservation" class="btn btn-outline">Réserver une table</a>
+            </div>
+        </div>
+    </section>
+
+    <main>
+
+        <!-- Section Carte des plats -->
+        <section id="carte" class="section container">
+            <h2 class="section-title">Notre Carte</h2>
+            <p class="section-desc">Des plats préparés chaque jour avec des ingrédients frais issus de la pêche locale.</p>
+
+            <div class="menu-grid">
+                <article class="dish-card">
+                    <div class="dish-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80" alt="Filet de dorade grillée aux herbes et légumes">
+                        <span class="dish-price">38 DT</span>
+                    </div>
+                    <div class="dish-info">
+                        <h3>Dorade Royale Grillée</h3>
+                        <p>Dorade fraîche grillée au feu de bois, citron confit, huile d'olive extra vierge et légumes de saison.</p>
+                    </div>
+                </article>
+
+                <article class="dish-card">
+                    <div class="dish-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?auto=format&fit=crop&w=800&q=80" alt="Pâtes aux fruits de mer sauce tomate et basilic">
+                        <span class="dish-price">32 DT</span>
+                    </div>
+                    <div class="dish-info">
+                        <h3>Linguine aux Fruits de Mer</h3>
+                        <p>Pâtes al dente, crevettes, calamars, moules fraîches, sauce tomate maison relevée à l'ail et au basilic.</p>
+                    </div>
+                </article>
+
+                <article class="dish-card">
+                    <div class="dish-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80" alt="Pizza artisanale cuite au four">
+                        <span class="dish-price">26 DT</span>
+                    </div>
+                    <div class="dish-info">
+                        <h3>Pizza Méditerranéenne</h3>
+                        <p>Pâte fine fermentée 48h, mozzarella fior di latte, olives noires, tomates cerises et thon frais.</p>
+                    </div>
+                </article>
+
+                <article class="dish-card">
+                    <div class="dish-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=800&q=80" alt="Salade fraîche méditerranéenne colorée">
+                        <span class="dish-price">22 DT</span>
+                    </div>
+                    <div class="dish-info">
+                        <h3>Salade Azur</h3>
+                        <p>Avocat, gambas poêlées, agrumes, jeunes pousses croquantes et vinaigrette au miel et citron vert.</p>
+                    </div>
+                </article>
+
+                <article class="dish-card">
+                    <div class="dish-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=800&q=80" alt="Crevettes sautées à l'ail et persil">
+                        <span class="dish-price">42 DT</span>
+                    </div>
+                    <div class="dish-info">
+                        <h3>Gambas à l'Ail &amp; Persil</h3>
+                        <p>Grosses gambas royales saisies au beurre aillé, accompagnées de riz parfumé au safran.</p>
+                    </div>
+                </article>
+
+                <article class="dish-card">
+                    <div class="dish-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=80" alt="Dessert gourmand et cocktail rafraîchissant">
+                        <span class="dish-price">16 DT</span>
+                    </div>
+                    <div class="dish-info">
+                        <h3>Douceur Citron &amp; Menthe</h3>
+                        <p>Tartelette au citron meringuée artisanale servie avec son mocktail frais bleu curaçao sans alcool.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Section À propos -->
+        <section id="a-propos" class="about-section">
+            <div class="container about-grid">
+                <div class="about-text">
+                    <h2 class="section-title align-left">À propos de Bleu Azur</h2>
+                    <p>
+                        Né de la passion pour la grande bleue et l'hospitalité tunisienne, <strong>Bleu Azur</strong>
+                        vous accueille dans un cadre lumineux et apaisant inspiré des vagues de la Méditerranée.
+                    </p>
+                    <p>
+                        Chaque matin, notre chef sélectionne les meilleurs produits auprès des pêcheurs locaux
+                        pour vous offrir une expérience authentique, que ce soit pour un déjeuner en famille,
+                        un dîner romantique ou un repas entre amis.
+                    </p>
+                    <div class="about-stats">
+                        <div class="stat-box">
+                            <span class="stat-num">100%</span>
+                            <span class="stat-label">Produits frais</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-num">4.9/5</span>
+                            <span class="stat-label">Avis clients</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-num">10+</span>
+                            <span class="stat-label">Années de savoir-faire</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80" alt="Intérieur élégant du restaurant Bleu Azur">
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Réservation / Contact -->
+        <section id="reservation" class="section container">
+            <h2 class="section-title">Réserver une Table</h2>
+            <p class="section-desc">Complétez le formulaire ci-dessous, nous vous confirmerons votre table rapidement.</p>
+
+            <form id="reservation-form" class="reservation-form" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nom">Nom complet</label>
+                        <input type="text" id="nom" name="nom" placeholder="Ex : Yasmine Ben Ali" required>
+                        <small class="error-msg" id="error-nom"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date">Date souhaitée</label>
+                        <input type="date" id="date" name="date" required>
+                        <small class="error-msg" id="error-date"></small>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="personnes">Nombre de personnes</label>
+                        <input type="number" id="personnes" name="personnes" min="1" max="20" placeholder="Ex : 4" required>
+                        <small class="error-msg" id="error-personnes"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telephone">Téléphone (optionnel)</label>
+                        <input type="tel" id="telephone" name="telephone" placeholder="Ex : 50 123 456">
+                        <small class="error-msg" id="error-telephone"></small>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full">Confirmer la réservation</button>
+                <p id="reservation-success" class="success-msg" role="status"></p>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Pied de page avec horaires et coordonnées -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div>
+                <h3 class="footer-logo">Bleu <span>Azur</span></h3>
+                <p>Cuisine méditerranéenne &amp; spécialités de la mer dans une ambiance chaleureuse et élégante.</p>
+            </div>
+            <div>
+                <h4>Horaires d'ouverture</h4>
+                <ul>
+                    <li>Lundi – Vendredi : 11h30 – 23h00</li>
+                    <li>Samedi – Dimanche : 12h00 – 00h00</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Coordonnées</h4>
+                <ul>
+                    <li>📍 Corniche de Bizerte, Tunisie</li>
+                    <li>📞 +216 72 000 000</li>
+                    <li>📧 contact@bleu-azur.tn</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Restaurant Bleu Azur — Projet 2 TP Programmation Web (ESEN La Manouba).</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

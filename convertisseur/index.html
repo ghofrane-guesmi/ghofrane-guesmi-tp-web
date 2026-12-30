@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convertisseur Universel | Unités &amp; Devises</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <main class="converter-wrapper">
+        <section class="converter-card" aria-labelledby="converter-title">
+            <header class="converter-header">
+                <h1 id="converter-title">Convertisseur Universel</h1>
+                <p>Longueur, Masse, Température &amp; Devises en un instant</p>
+            </header>
+
+            <div class="category-tabs" role="tablist" aria-label="Catégories de conversion">
+                <button type="button" class="tab-btn active" data-category="longueur">Longueur</button>
+                <button type="button" class="tab-btn" data-category="masse">Masse</button>
+                <button type="button" class="tab-btn" data-category="temperature">Température</button>
+                <button type="button" class="tab-btn" data-category="devises">Devises</button>
+            </div>
+
+            <form id="converter-form" class="converter-form" novalidate>
+                <div class="form-group">
+                    <label for="input-value">Valeur à convertir</label>
+                    <input type="text" id="input-value" placeholder="Ex : 100" inputmode="decimal">
+                    <small id="error-msg" class="error-msg" role="alert"></small>
+                </div>
+
+                <div class="units-row">
+                    <div class="form-group">
+                        <label for="unit-from">Unité de départ</label>
+                        <select id="unit-from"></select>
+                    </div>
+
+                    <button type="button" id="swap-btn" class="swap-btn" aria-label="Inverser les unités" title="Inverser les unités">
+                        ⇄
+                    </button>
+
+                    <div class="form-group">
+                        <label for="unit-to">Unité d'arrivée</label>
+                        <select id="unit-to"></select>
+                    </div>
+                </div>
+            </form>
+
+            <div class="result-box" aria-live="polite">
+                <span class="result-label">Résultat</span>
+                <p id="result-output" class="result-value">—</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

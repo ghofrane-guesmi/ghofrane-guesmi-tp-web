@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TP Programmation Web | ESEN La Manouba</title>
+    <style>
+        /* =========================================
+           Variables & Palette Page de Garde
+           ========================================= */
+        :root {
+            --bg: #f8fafc;
+            --dark: #0f172a;
+            --surface: #ffffff;
+            --text: #1e293b;
+            --text-muted: #475569;
+            --border: #e2e8f0;
+            --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+            --radius: 16px;
+
+            /* Couleurs assorties à chaque projet */
+            --c1: #b76e79; /* Rose gold (CV) */
+            --c2: #0077b6; /* Bleu océan (Restaurant) */
+            --c3: #059669; /* Vert émeraude (To-Do) */
+            --c4: #6d28d9; /* Violet (Convertisseur) */
+            --c5: #e11d48; /* Corail (Jeu) */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* =========================================
+           En-tête (Hero)
+           ========================================= */
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #334155 100%);
+            color: #f8fafc;
+            text-align: center;
+            padding: 4.5rem 1.5rem;
+        }
+
+        .hero-content {
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 0.4rem 1.1rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            color: #fde68a;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 1.15rem;
+            color: #cbd5e1;
+            margin-bottom: 1rem;
+        }
+
+        .description {
+            font-size: 1rem;
+            color: #e2e8f0;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* =========================================
+           Contenu & Grille de Projets
+           ========================================= */
+        .container {
+            width: 90%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 3.5rem 0;
+            flex: 1;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: 2.5rem;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 70px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--c1), var(--c2), var(--c3), var(--c4), var(--c5));
+            margin: 0.6rem auto 0;
+            border-radius: 999px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.6rem;
+        }
+
+        .project-card {
+            background-color: var(--surface);
+            border-radius: var(--radius);
+            padding: 1.8rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            border-top: 5px solid var(--dark);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 38px rgba(15, 23, 42, 0.14);
+        }
+
+        .card-1 { border-top-color: var(--c1); }
+        .card-2 { border-top-color: var(--c2); }
+        .card-3 { border-top-color: var(--c3); }
+        .card-4 { border-top-color: var(--c4); }
+        .card-5 { border-top-color: var(--c5); }
+
+        .project-num {
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+        }
+
+        .project-card h3 {
+            font-size: 1.3rem;
+            color: var(--dark);
+            margin-bottom: 0.6rem;
+        }
+
+        .project-card p {
+            font-size: 0.94rem;
+            color: var(--text-muted);
+            margin-bottom: 1.4rem;
+            flex: 1;
+        }
+
+        .btn {
+            display: inline-block;
+            text-align: center;
+            text-decoration: none;
+            padding: 0.7rem 1.2rem;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #ffffff;
+            background-color: var(--dark);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .card-1 .btn { background-color: var(--c1); }
+        .card-2 .btn { background-color: var(--c2); }
+        .card-3 .btn { background-color: var(--c3); }
+        .card-4 .btn { background-color: var(--c4); }
+        .card-5 .btn { background-color: var(--c5); }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateX(2px);
+        }
+
+        /* =========================================
+           Pied de page
+           ========================================= */
+        .footer {
+            text-align: center;
+            padding: 1.6rem 1rem;
+            background-color: var(--dark);
+            color: #cbd5e1;
+            font-size: 0.88rem;
+        }
+
+        /* =========================================
+           Responsive (Mobile)
+           ========================================= */
+        @media (max-width: 600px) {
+            .hero {
+                padding: 3rem 1.2rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-content">
+            <p class="badge">ESEN La Manouba • Année universitaire 2026–2027</p>
+            <h1>Ghofrane Guesmi</h1>
+            <p class="subtitle">Filière : <strong>L2 e-business</strong></p>
+            <p class="description">
+                Portail regroupant mes 5 mini-projets réalisés en HTML5, CSS3 et JavaScript pur
+                dans le cadre des Travaux Pratiques de Programmation Web.
+            </p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section aria-labelledby="projets-title">
+            <h2 id="projets-title" class="section-title">Mes Projets Réalisés</h2>
+
+            <div class="projects-grid">
+                <article class="project-card card-1">
+                    <span class="project-num">Projet 01</span>
+                    <h3>CV / Portfolio Personnel</h3>
+                    <p>Site monopage responsive avec mode sombre/clair, barres de compétences animées et formulaire de contact validé en JS.</p>
+                    <a href="cv-portfolio/index.html" class="btn">Ouvrir le projet →</a>
+                </article>
+
+                <article class="project-card card-2">
+                    <span class="project-num">Projet 02</span>
+                    <h3>Restaurant Bleu Azur</h3>
+                    <p>Site vitrine méditerranéen avec menu hamburger mobile, carte des plats en Grid et formulaire de réservation validé.</p>
+                    <a href="restaurant/index.html" class="btn">Ouvrir le projet →</a>
+                </article>
+
+                <article class="project-card card-3">
+                    <span class="project-num">Projet 03</span>
+                    <h3>Application To-Do List</h3>
+                    <p>Gestionnaire de tâches complet avec filtres, modification, compteur en temps réel et sauvegarde dans localStorage.</p>
+                    <a href="todo-list/index.html" class="btn">Ouvrir le projet →</a>
+                </article>
+
+                <article class="project-card card-4">
+                    <span class="project-num">Projet 04</span>
+                    <h3>Convertisseur Universel</h3>
+                    <p>Convertisseur de longueur, masse, température et devises (TND, EUR, USD, GBP) avec inversion des unités et gestion d'erreurs.</p>
+                    <a href="convertisseur/index.html" class="btn">Ouvrir le projet →</a>
+                </article>
+
+                <article class="project-card card-5">
+                    <span class="project-num">Projet 05</span>
+                    <h3>Pierre-Feuille-Ciseaux</h3>
+                    <p>Duel interactif contre l'ordinateur jusqu'à 5 points avec tableau des scores, animations CSS et historique des manches.</p>
+                    <a href="pierre-feuille-ciseaux/index.html" class="btn">Ouvrir le projet →</a>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Ghofrane Guesmi — TP Programmation Web | Enseignant : Mohamed Salah Channoufi</p>
+    </footer>
+
+</body>
+</html>
